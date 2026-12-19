@@ -1,0 +1,381 @@
+@import 'tailwindcss';
+:root {
+  color-scheme: dark;
+  --base: #161926;
+  --card: #212737;
+  --line: #39405a;
+  --muted: #b3b9ce;
+  --accent: #ff8cf1;
+  --mint: #68e0b0;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  color: #eaedf3;
+  background: var(--base);
+  font-size: 16px;
+}
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 75% 0%, #343f6055, transparent 58%),
+    radial-gradient(#a9aebc15 1px, transparent 1px) 0 0/19px 19px;
+}
+main {
+  width: min(960px, 94%);
+  margin: auto;
+  padding: 28px 0;
+}
+header {
+  margin-bottom: 46px;
+}
+h1,
+h2,
+h3 {
+  font-weight: 680;
+  letter-spacing: -0.025em;
+}
+h1,
+h3 {
+  font-size: 1.28rem;
+}
+.logo {
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  height: 40px;
+  width: 40px;
+  color: var(--base);
+  border-radius: 12px;
+  transform: rotate(-6deg);
+}
+a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+a:hover,
+.lab h3 svg,
+h2 span,
+footer a,
+.back {
+  color: var(--accent);
+}
+.eyebrow,
+.transport,
+.current {
+  font:
+    600 0.8rem/1.5 ui-monospace,
+    monospace;
+}
+.eyebrow {
+  letter-spacing: 0.14em;
+  color: var(--mint);
+  text-transform: uppercase;
+}
+h2 {
+  font-size: clamp(2rem, 4.7vw, 3.3rem);
+  line-height: 1.12;
+  margin: 10px 0 14px;
+  letter-spacing: -0.032em;
+}
+.intro p:last-child {
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+.gridbox {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.card {
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 12px 45px #090a141f;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  color: var(--muted);
+  border-radius: 9px;
+  min-height: 36px;
+  min-width: 34px;
+  padding: 0 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 550;
+}
+button svg {
+  width: 17px;
+  height: 17px;
+}
+button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+button:hover:enabled {
+  color: white;
+  background: #343f60;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+input:not([type='checkbox'], [type='range']),
+select,
+.current {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  min-height: 44px;
+  background: var(--base);
+  color: #eaedf3;
+  min-width: 0;
+  width: 100%;
+  font-size: 0.96rem;
+  font-weight: 450;
+}
+.new,
+.current {
+  margin: 18px 0;
+  position: relative;
+}
+.new input,
+.seed input {
+  padding-right: 44px !important;
+}
+.new button,
+.seed button {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  color: var(--accent);
+}
+.current {
+  color: var(--mint);
+  overflow-wrap: anywhere;
+}
+.filters button {
+  text-transform: capitalize;
+  padding: 0 12px;
+}
+.filters button[aria-pressed='true'] {
+  background: #ff8cf11c;
+  color: var(--accent);
+  opacity: 1;
+}
+.list ul {
+  margin: 12px 0 0;
+  max-height: 300px;
+  overflow: auto;
+  min-height: 166px;
+}
+.list li {
+  min-height: 55px;
+  gap: 2px;
+  border-bottom: 1px solid var(--line);
+  padding: 4px 0;
+}
+.list label {
+  min-width: 0;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+input[type='checkbox'] {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  accent-color: var(--mint);
+}
+.done {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 26px 0 !important;
+}
+.meta,
+.hint,
+footer {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-top: 12px;
+}
+.meta button {
+  font-size: inherit;
+  padding-right: 2px;
+}
+.lab label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.83rem;
+  margin-top: 16px;
+  min-width: 0;
+}
+.lab select,
+.seed {
+  display: flex;
+  position: relative;
+  margin-top: 6px;
+}
+.params label:last-child {
+  width: 35%;
+  min-width: 102px;
+}
+.primary,
+.shrink {
+  margin-top: 18px;
+  width: 100%;
+  background: var(--accent);
+  color: var(--base);
+  font-weight: 700;
+  min-height: 44px;
+  font-size: 0.96rem;
+}
+.primary:enabled:hover,
+.shrink:enabled:hover {
+  background: #ffb5f6;
+  color: var(--base);
+}
+.status {
+  font-size: 0.91rem;
+  padding: 13px 15px;
+  border-radius: 12px;
+  background: #343f6066;
+  margin-top: 18px;
+  overflow-wrap: anywhere;
+}
+.status strong {
+  display: flex;
+  color: #fff;
+  margin-bottom: 3px;
+}
+.status svg {
+  width: 18px;
+  height: 18px;
+}
+.fail {
+  background: #f871711a;
+}
+.fail strong {
+  color: #ffa7a7;
+}
+.pass strong {
+  color: var(--mint);
+}
+.shrink {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  margin-top: 12px;
+}
+.transport,
+.history {
+  margin-top: 14px;
+}
+input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.back {
+  margin-top: 10px;
+}
+.history ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+.history button {
+  background: var(--base);
+  text-transform: capitalize;
+}
+.history button[aria-current] {
+  color: var(--mint);
+}
+footer {
+  margin-top: 22px;
+  text-align: center;
+}
+@media (max-width: 800px) {
+  main {
+    padding-top: 14px;
+  }
+  header {
+    margin-bottom: 18px;
+  }
+  .intro p:last-child {
+    margin-bottom: 16px;
+  }
+  .card {
+    padding: 16px;
+  }
+  .gridbox {
+    gap: 12px;
+  }
+}
+@media (max-width: 680px) {
+  .gridbox {
+    grid-template-columns: 1fr;
+  }
+  .list ul {
+    min-height: 0;
+    max-height: 210px;
+  }
+  .list li {
+    min-height: 44px;
+  }
+  .filters button {
+    padding: 0 9px;
+  }
+  .new,
+  .current {
+    margin: 10px 0;
+  }
+  .intro h2 {
+    font-size: 1.8rem;
+  }
+  .meta,
+  .hint {
+    margin-top: 7px;
+  }
+}
+@media (max-width: 360px) {
+  .card {
+    padding: 10px;
+  }
+  .list h3 {
+    font-size: 1rem;
+  }
+  .filters button {
+    padding: 0 6px;
+  }
+}
+.embed {
+  width: 100%;
+  padding: 0;
+}
+.embed header,
+.embed .intro {
+  display: none;
+}
+.embed .card {
+  padding: 14px;
+}
+.embed .list ul {
+  min-height: 0;
+}
+.embed footer {
+  margin: 12px auto;
+}
