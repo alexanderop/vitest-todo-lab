@@ -7,8 +7,9 @@
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
     "test": "vitest run src",
-    "demo:bug": "vitest run demo --seed 42",
-    "test:e2e": "playwright test"
+    "demo:bug": "vitest run demo/delete.test.ts --seed 42",
+    "test:e2e": "playwright test",
+    "demo:reach": "vitest run demo/reach.test.ts --seed 42"
   },
   "engines": {
     "node": ">=22.23.4"

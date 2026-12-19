@@ -35,6 +35,9 @@ test(
     expect(restore(JSON.stringify(todos))?.todos).toEqual(todos)
     for (const { id } of todos) {
       const toggle = { type: 'toggle', id } as const
+      expect(update(state, toggle).todos.find((t) => t.id === id)?.done).toBe(
+        !todos.find((t) => t.id === id)!.done,
+      )
       expect(update(update(state, toggle), toggle).todos).toEqual(todos)
     }
   },

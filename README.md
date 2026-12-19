@@ -28,6 +28,8 @@ pnpm demo:bug
 
 With Vitest seed 42 the failing example reduces to `add → add → active → toggle → delete`. The [passing suite](src/todos.test.ts) keeps that sequence in `examples` and also explores new cases. Try removing `min: 5` from the demo. Does the same run still exercise the bug?
 
+Run `pnpm demo:reach` for a second intentionally failing experiment. [The reachability test](demo/reach.test.ts) asks whether any sequence clicks Delete when the first row is hidden and another row is visible. With seed 42 it reports `NeverReachedError`. Add `min: 5` to the length options in that file and run it again. The test now reaches that situation. Each file has its own Vitest seed, even with the same run seed.
+
 ## Follow the code
 
 - [src/todos.ts](src/todos.ts) contains the immutable state transitions. The correct delete uses a stable ID. The injected bug uses a position from the filtered list against the full list.
